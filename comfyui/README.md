@@ -29,7 +29,7 @@ It needs Python 3.10 or newer and nothing else.
 
 | You use | Do this |
 |---|---|
-| Claude Code (also with DeepSeek as the model, see [DeepSeek's guide](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)) | `/plugin marketplace add lepetitprince716-prog/agent-genops`, then `/plugin install genops-comfyui@agent-genops` |
+| Claude Code (also with DeepSeek as the model, see [DeepSeek's guide](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)) | `/plugin marketplace add lepetitprince716-prog/comfyui-agent-kit`, then `/plugin install comfyui-agent-kit@comfyui-agent-kit` |
 | An agent that loads skills from a folder | copy `skills/comfyui/` into the agent's skills folder, for example `.agents/skills/comfyui/` in your project |
 | pi | `pi --skill path/to/comfyui/skills/comfyui` |
 | No agent | `python3 skills/comfyui/scripts/comfy.py doctor` |

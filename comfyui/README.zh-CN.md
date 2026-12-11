@@ -26,7 +26,7 @@ NEXT: download Illustrious-XL-v2.0.safetensors (illustrious-xl-v2, 6.9 GB) from 
 
 | 你用的是 | 这样装 |
 |---|---|
-| Claude Code（模型换成 DeepSeek 也一样，设置见 [DeepSeek 的接入说明](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)） | `/plugin marketplace add lepetitprince716-prog/agent-genops`，再 `/plugin install genops-comfyui@agent-genops` |
+| Claude Code（模型换成 DeepSeek 也一样，设置见 [DeepSeek 的接入说明](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)） | `/plugin marketplace add lepetitprince716-prog/comfyui-agent-kit`，再 `/plugin install comfyui-agent-kit@comfyui-agent-kit` |
 | 从文件夹加载 skill 的 agent | 把 `skills/comfyui/` 复制到它的 skill 目录，比如项目里的 `.agents/skills/comfyui/` |
 | pi | `pi --skill path/to/comfyui/skills/comfyui` |
 | 不用 agent | `python3 skills/comfyui/scripts/comfy.py doctor` |
