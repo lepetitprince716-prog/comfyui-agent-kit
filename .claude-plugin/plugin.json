@@ -1,0 +1,17 @@
+{
+  "name": "comfyui-agent-kit",
+  "version": "0.1.0",
+  "description": "Run ComfyUI with any agent, low-cost models included: server and workflow checks, prompts per model family, picture checks and repaints, and the models that fit your computer.",
+  "author": {
+    "name": "lepetitprince716-prog"
+  },
+  "homepage": "https://github.com/lepetitprince716-prog/comfyui-agent-kit",
+  "repository": "https://github.com/lepetitprince716-prog/comfyui-agent-kit",
+  "license": "Apache-2.0",
+  "skills": [
+    "./comfyui/skills",
+    "./prompt-qa/skills",
+    "./hardware/skills"
+  ],
+  "keywords": ["comfyui", "image-generation", "agents", "skills", "prompts", "deepseek"]
+}

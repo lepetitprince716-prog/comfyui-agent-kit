@@ -1,0 +1,14 @@
+{
+  "name": "comfyui-agent-kit",
+  "owner": {
+    "name": "lepetitprince716-prog"
+  },
+  "description": "Run ComfyUI with any agent, low-cost models included: server and workflow checks, prompts per model family, picture checks and repaints, and the models that fit your computer.",
+  "plugins": [
+    {
+      "name": "comfyui-agent-kit",
+      "source": "./",
+      "description": "The comfyui, image-prompt, image-qa and model-picker skills."
+    }
+  ]
+}
