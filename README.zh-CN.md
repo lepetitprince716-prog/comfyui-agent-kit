@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-一组让编程 agent 打理 ComfyUI 的技能（skill），DeepSeek 这类便宜模型也能用。每个技能都带一个脚本，检查由脚本来做，最后给出能照抄运行的下一步命令，agent 照着做就行。
+一组让编程 agent 打理 ComfyUI 的技能（skill），DeepSeek 这类 Flash 性价比模型也能用。每个技能都带一个脚本，检查由脚本来做，最后给出能照抄运行的下一步命令，agent 照着做就行。
 
 <p>
   <picture>
@@ -18,57 +18,38 @@
   </picture>
 </p>
 
-## 在 Claude Code 里安装
+## 安装
 
-```
-/plugin marketplace add lepetitprince716-prog/comfyui-agent-kit
-```
+先装好 Git 和 Python 3.10 或更新版本。
 
-```
-/plugin install comfyui-agent-kit@comfyui-agent-kit
-```
+1. 装技能。用 Codex、Cursor、Grok Build 或 pi 的，在终端里运行：
 
-一个插件装上四个技能。脚本只要 Python 3.10 或更新的版本，别的都不用装。Claude Code 也可以换成 DeepSeek 当模型（见 [DeepSeek 的接入说明](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)）。
+   ```bash
+   git clone https://github.com/lepetitprince716-prog/comfyui-agent-kit.git
+   cd comfyui-agent-kit
+   mkdir -p ~/.agents/skills
+   cp -R comfyui/skills/comfyui prompt-qa/skills/image-prompt \
+         prompt-qa/skills/image-qa hardware/skills/model-picker \
+         ~/.agents/skills/
+   ```
 
-## 其他 agent
+   用 Claude Code 的，在 Claude Code 里先后输入这两行：
 
-别的 agent 从一个文件夹里读技能，把四个技能文件夹并排复制进去就行：image-prompt、image-qa 和 model-picker 会读旁边的 comfyui 技能。Codex 和 Cursor 读 `~/.agents/skills/`：
+   ```
+   /plugin marketplace add lepetitprince716-prog/comfyui-agent-kit
+   ```
 
-```bash
-git clone https://github.com/lepetitprince716-prog/comfyui-agent-kit.git
-cd comfyui-agent-kit
-mkdir -p ~/.agents/skills
-cp -R comfyui/skills/comfyui prompt-qa/skills/image-prompt \
-      prompt-qa/skills/image-qa hardware/skills/model-picker \
-      ~/.agents/skills/
-```
+   ```
+   /plugin install comfyui-agent-kit@comfyui-agent-kit
+   ```
 
-<details>
-<summary>Claude Code、Codex、Cursor、Grok Build 的技能文件夹</summary>
+2. 重开 agent，问它：「我的显卡 8GB，内存 16GB，能跑哪些模型？」它会列出装得下的模型和下载地址。
 
-<br>
-
-| Agent | 技能文件夹 |
-| :--- | :--- |
-| Claude Code | `~/.claude/skills/`，或项目里的 `.claude/skills/` |
-| Codex | `~/.agents/skills/`，或项目里的 `.agents/skills/` |
-| Cursor | `~/.cursor/skills/` 或 `~/.agents/skills/` |
-| Grok Build | `~/.grok/skills/`，或项目里的 `.grok/skills/` |
-
-</details>
-
-用 pi 的话，在克隆下来的文件夹里运行：
-
-```bash
-pi --skill comfyui/skills/comfyui \
-   --skill prompt-qa/skills/image-prompt \
-   --skill prompt-qa/skills/image-qa \
-   --skill hardware/skills/model-picker
-```
+别的 agent 也一样，把这四个文件夹放进它读技能的文件夹就行。想让 Claude Code 用 DeepSeek 当模型，看 [DeepSeek 的接入说明](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code)。
 
 ## 模块
 
-每个技能都有硬规定：用脚本检查，不靠猜；你选定之前什么都不下载；图好不好由你来判断。便宜模型可能数错手指，所以 image-qa 把图摆到你面前，只重画你点出来的地方。
+每个技能都有硬规定：用脚本检查，不靠猜；你选定之前什么都不下载；图好不好由你来判断。Flash 性价比模型可能数错手指，所以 image-qa 把图摆到你面前，只重画你点出来的地方。
 
 ### [comfyui](comfyui/)
 
