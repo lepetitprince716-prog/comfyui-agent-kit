@@ -42,19 +42,19 @@ it, copied under the name `comfyui`: it reads that skill's model file table and 
 | general | Qwen-Image 2512 (fp8), Krea 2 Turbo (fp8), Z-Image Turbo (int8), MOSS-Image SFT (int8), Z-Image Turbo (GGUF Q4), Stable Diffusion 1.5 |
 | edit | Qwen-Image-Edit 2511 (fp8), FLUX.1 Kontext dev (fp8), FLUX.1 Kontext dev (GGUF Q4) |
 
-The order is ours: the builds we would try first on a card that holds them. Sizes and pages come
-from the comfyui skill's [`files.json`](../comfyui/skills/comfyui/data/files.json) (Hugging Face
-file listings), WAI-Illustrious's from its Civitai page. The two GGUF files come from community
-conversions on Hugging Face; every other file is from its model's own repository or Comfy-Org. The
-list lives in [`data/picks.json`](skills/model-picker/data/picks.json).
+The first build that fits is the pick. Sizes and pages come from the comfyui skill's
+[`files.json`](../comfyui/skills/comfyui/data/files.json) (Hugging Face file listings),
+WAI-Illustrious's from its Civitai page. The two GGUF files come from community conversions on
+Hugging Face; every other file is from its model's own repository or Comfy-Org. The list lives in
+[`data/picks.json`](skills/model-picker/data/picks.json).
 
 ## How it decides
 
 A build fits when its diffusion model plus 1.5 GB of working memory fits in GPU memory, and all its
 files plus 4 GB fit in system RAM. For a single-file checkpoint only its UNet counts as the
-diffusion model. When the RAM is unknown the RAM check is skipped, and the output says so. The first
-build that fits is the pick. A Mac with Apple silicon shares one memory between the system and the
-GPU: two thirds of it count as GPU memory, and all of it as system RAM.
+diffusion model. When the RAM is unknown the RAM check is skipped, and the output says so. A Mac
+with Apple silicon shares one memory between the system and the GPU: two thirds of it count as GPU
+memory, and all of it as system RAM.
 
 ## Limits
 

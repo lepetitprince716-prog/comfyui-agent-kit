@@ -59,11 +59,13 @@ Buttons also work by touch. Vote when the next pair is ready; holding a key does
 
 ## Results · 结果
 
-The final screen ranks versions by centered Bradley–Terry log-odds (higher is preferred). Ties count as half a win for each side. Within the least-used version pairs, selection maximizes local D-optimal information gain. A Gaussian prior keeps estimates finite. Small samples are a quick comparison, not a precision benchmark.
+The last screen ranks the versions; a higher score means you preferred that version overall. A tie counts as half a win for each side. A short session gives a quick comparison, not a precise measurement.
 
-Each accepted action atomically replaces `votes.jsonl` in the directory set by `--out`. Line one records the catalog identity, names, scene order, seed and budget. Each subsequent line is an active vote: `trial = [scene_index, left_index, right_index]` (zero-based), `choice = left | right | tie`. Undo removes the last row from that same snapshot. Keep the session directory private if filenames are sensitive.
+Every vote is saved in `votes.jsonl` in the `--out` directory, and undo removes the last one. The file holds the original filenames, so keep it private if they are sensitive.
 
-完成即显示排名；分数越高，代表本轮总体更偏好该版本。平票双方各记半胜。结果文件首行是会话说明，随后每行是一票；撤销的票不计分，也不留在有效记录里。会话文件含原始文件名，请按需保密。
+最后一屏给各版本排名，分数越高，说明你总体越偏好这个版本。平票时双方各记半胜。题数少时只能粗略比较，不是精确测量。
+
+每一票都存在 `--out` 目录的 `votes.jsonl` 里，撤销会删掉最后一票。文件里有原始文件名，不想让别人看到就别外传。
 
 ## Verification · 验证
 

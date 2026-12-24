@@ -40,7 +40,7 @@ ComfyUI。
 | general | Qwen-Image 2512 (fp8)、Krea 2 Turbo (fp8)、Z-Image Turbo (int8)、MOSS-Image SFT (int8)、Z-Image Turbo (GGUF Q4)、Stable Diffusion 1.5 |
 | edit | Qwen-Image-Edit 2511 (fp8)、FLUX.1 Kontext dev (fp8)、FLUX.1 Kontext dev (GGUF Q4) |
 
-顺序是我们自己定的：显卡装得下时我们会先试的那套排在前面。文件大小和下载页来自 comfyui skill 的
+按这个顺序，第一套装得下的就是推荐。文件大小和下载页来自 comfyui skill 的
 [`files.json`](../comfyui/skills/comfyui/data/files.json)（Hugging Face 文件列表），WAI-Illustrious 的来自它的
 Civitai 页面。两个 GGUF 文件是 Hugging Face 上的社区转换版，其余文件都来自模型自己的仓库或 Comfy-Org。清单在
 [`data/picks.json`](skills/model-picker/data/picks.json)。
@@ -48,8 +48,8 @@ Civitai 页面。两个 GGUF 文件是 Hugging Face 上的社区转换版，其�
 ## 怎么判断装不装得下
 
 扩散模型本身加 1.5 GB 运算空间放得进显存，并且所有文件加 4 GB 放得进系统内存，就算装得下。单文件 checkpoint
-只按其中的 UNet 算扩散模型。不知道内存多大时跳过内存检查，输出里会写明。排在最前面、装得下的那套就是推荐。
-Apple 芯片的 Mac 系统和 GPU 共用一块内存：三分之二算显存，全部算系统内存。
+只按其中的 UNet 算扩散模型。不知道内存多大时跳过内存检查，输出里会写明。Apple 芯片的 Mac 系统和 GPU
+共用一块内存：三分之二算显存，全部算系统内存。
 
 ## 局限
 
