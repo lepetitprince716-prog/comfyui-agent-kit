@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-canvas-turbo"
-description = "Frontend anti-lag extension (Zoom LOD, offscreen Vue Nodes 2.0 DOM freeze, preview texture capping, live workflow lag auditor) + lazy/VRAM companion nodes for huge ComfyUI workflows."
+description = "Keeps the ComfyUI canvas responsive when a workflow has 200 to 500 nodes."
 version = "1.0.0"
 license = { text = "Apache-2.0" }
 dependencies = []
